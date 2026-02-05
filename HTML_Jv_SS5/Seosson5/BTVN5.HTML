@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý sách hư hỏng</title>
+</head>
+<body>
+
+<script>
+
+let booksId = [];
+let booksName = [];
+let bookStatus = [];
+
+let n;
+do {
+    n = Number(prompt("Có bao nhiêu cuốn sách cần kiểm tra tình trạng hôm nay?"));
+} while (n <= 0 || isNaN(n));
+
+for (let i = 0; i < n; i++) {
+
+    let id;
+    do {
+        id = prompt("Nhập mã sách thứ " + (i + 1) + ":");
+    } while (id === "");
+
+    let name;
+    do {
+        name = prompt("Nhập tên sách thứ " + (i + 1) + ":");
+    } while (name === "");
+
+    let choice;
+    do {
+        choice = Number(prompt(
+            "Chọn tình trạng ban đầu:\n" +
+            "1. Hỏng nhẹ\n" +
+            "2. Hỏng nặng\n" +
+            "3. Cần sửa gấp"
+        ));
+    } while (choice < 1 || choice > 3 || isNaN(choice));
+
+    let status = "";
+
+    if (choice === 1) status = "Hỏng nhẹ";
+    if (choice === 2) status = "Hỏng nặng";
+    if (choice === 3) status = "Cần sửa gấp";
+
+    booksId.push(id);
+    booksName.push(name);
+    bookStatus.push(status);
+}
+
+console.log("DANH SÁCH BAN ĐẦU:");
+
+for (let i = 0; i < booksId.length; i++) {
+    console.log((i + 1) + ". " + booksId[i] + " - " + booksName[i] + " - " + bookStatus[i]);
+}
+
+let menu;
+
+do {
+    menu = Number(prompt(
+        "Bạn muốn làm gì?\n" +
+        "1. Sửa tình trạng sách\n" +
+        "2. Xóa sách khỏi danh sách\n" +
+        "0. Kết thúc"
+    ));
+
+    if (menu === 1) {
+
+        let findId = prompt("Nhập mã sách cần sửa:");
+        let index = -1;
+
+        for (let i = 0; i < booksId.length; i++) {
+            if (booksId[i] === findId) {
+                index = i;
+                break;
+            }
+        }
+
+        if (index === -1) {
+            alert("Không tìm thấy mã sách!");
+        } else {
+
+            let newChoice;
+            do {
+                newChoice = Number(prompt(
+                    "Chọn tình trạng mới:\n" +
+                    "1. Hỏng nhẹ\n" +
+                    "2. Hỏng nặng\n" +
+                    "3. Cần sửa gấp\n" +
+                    "4. Đã sửa xong\n" +
+                    "5. Loại bỏ"
+                ));
+            } while (newChoice < 1 || newChoice > 5 || isNaN(newChoice));
+
+            let newStatus = "";
+
+            if (newChoice === 1) newStatus = "Hỏng nhẹ";
+            if (newChoice === 2) newStatus = "Hỏng nặng";
+            if (newChoice === 3) newStatus = "Cần sửa gấp";
+            if (newChoice === 4) newStatus = "Đã sửa xong";
+            if (newChoice === 5) newStatus = "Loại bỏ";
+
+            bookStatus[index] = newStatus;
+        }
+    }
+
+    if (menu === 2) {
+
+        let deleteId = prompt("Nhập mã sách cần xóa:");
+        let indexDelete = -1;
+
+        for (let i = 0; i < booksId.length; i++) {
+            if (booksId[i] === deleteId) {
+                indexDelete = i;
+                break;
+            }
+        }
+
+        if (indexDelete === -1) {
+            alert("Không tìm thấy mã sách!");
+        } else {
+            booksId.splice(indexDelete, 1);
+            booksName.splice(indexDelete, 1);
+            bookStatus.splice(indexDelete, 1);
+        }
+    }
+
+    if (menu !== 0) {
+        console.log("DANH SÁCH HIỆN TẠI:");
+
+        for (let i = 0; i < booksId.length; i++) {
+            console.log((i + 1) + ". " + booksId[i] + " - " + booksName[i] + " - " + bookStatus[i]);
+        }
+    }
+
+} while (menu !== 0);
+
+let daSuaXong = 0;
+let loaiBo = 0;
+
+for (let i = 0; i < bookStatus.length; i++) {
+    if (bookStatus[i] === "Đã sửa xong") {
+        daSuaXong++;
+    }
+
+    if (bookStatus[i] === "Loại bỏ") {
+        loaiBo++;
+    }
+}
+
+console.log("BÁO CÁO CUỐI:");
+console.log("Tổng số sách còn lại: " + booksId.length);
+console.log("Số sách đã sửa xong: " + daSuaXong);
+console.log("Số sách loại bỏ: " + loaiBo);
+
+console.log("DANH SÁCH CUỐI:");
+
+for (let i = 0; i < booksId.length; i++) {
+    console.log((i + 1) + ". " + booksId[i] + " - " + booksName[i] + " - " + bookStatus[i]);
+}
+
+</script>
+
+</body>
+</html>
